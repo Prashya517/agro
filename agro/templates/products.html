@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    {% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">Our Products</h2>
+
+<div class="product-grid">
+    {% for p in products %}
+    <div class="product-card">
+        <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">
+        <h3>{{ p.name }}</h3>
+        <p>₹{{ p.price }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+</body>
+</html>

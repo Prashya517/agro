@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    {% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+    <div class="hero-text">Welcome to Agri Promo Pack<br>खेती के लिए सबसे अच्छे प्रोडक्ट्स</div>
+</div>
+
+<h2 class="mt-5 mb-3">🌱 Latest Agriculture Products</h2>
+
+<div class="row">
+    {% for p in products %}
+    <div class="col-md-3 mb-4">
+        <div class="card shadow">
+            <img src="{{ url_for('static', filename='uploads/' + p['image']) }}"
+                 class="card-img-top" height="180" style="object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ p['name'] }}</h5>
+                <p class="card-text">₹{{ p['price'] }}</p>
+                <a href="/product/{{ p['id'] }}" class="btn btn-success">View</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<h2 class="mt-5">📺 Farming Tutorials & Promo Videos</h2>
+
+<div class="row mt-3">
+    {% for v in videos %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <iframe width="100%" height="240"
+                src="{{ v }}"
+                frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+</body>
+</html>

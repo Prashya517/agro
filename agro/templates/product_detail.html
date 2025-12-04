@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% include 'nav.html' %}
+    {% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='uploads/' + product['image']) }}"
+             class="img-fluid rounded shadow">
+    </div>
+
+    <div class="col-md-6">
+        <h2>{{ product['name'] }}</h2>
+        <p>{{ product['description'] }}</p>
+
+        <h3 class="text-success">₹{{ product['price'] }}</h3>
+
+        <a href="/buy/{{ product['id'] }}" class="btn btn-lg btn-primary mt-3">Buy Now</a>
+
+        {% if product['youtube_link'] %}
+        <h4 class="mt-4">🎬 Product Video</h4>
+
+        {% set link = product['youtube_link']
+                        .replace("watch?v=", "embed/")
+                        .replace("youtu.be/", "youtube.com/embed/") %}
+        <iframe width="100%" height="300" src="{{ link }}" frameborder="0" allowfullscreen></iframe>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% include 'nav.html' %}
+    {% extends "base.html" %}
+{% block content %}
+
+<h2>Add New Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="p-4 bg-white shadow rounded">
+
+    <label class="form-label">Product Name</label>
+    <input class="form-control" name="name" required>
+
+    <label class="form-label mt-3">Description</label>
+    <textarea class="form-control" name="description" required></textarea>
+
+    <label class="form-label mt-3">Price</label>
+    <input class="form-control" type="number" name="price" required>
+
+    <label class="form-label mt-3">Upload Image</label>
+    <input class="form-control" type="file" name="image" required>
+
+    <label class="form-label mt-3">YouTube Video Link (Optional)</label>
+    <input class="form-control" name="youtube_link" placeholder="https://youtu.be/...">
+
+    <button class="btn btn-success mt-4">Add Product</button>
+
+</form>
+
+{% endblock %}
+
+</body>
+</html>

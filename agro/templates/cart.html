@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% include 'nav.html' %}
+    {% extends "base.html" %}
+{% block title %}Cart - AgriMart{% endblock %}
+{% block content %}
+<h3>Your Cart</h3>
+{% if cart_items %}
+  <div class="list-group mb-3">
+    {% for item in cart_items %}
+      <div class="list-group-item d-flex align-items-center">
+        <img src="{{ url_for('static', filename='uploads/' ~ (item.image or 'placeholder.png')) }}" style="width:80px;height:60px;object-fit:cover" class="me-3 rounded">
+        <div class="flex-grow-1">
+          <strong>{{ item.name }}</strong>
+          <div class="small text-muted">₹{{ item.price }} × {{ item.qty }}</div>
+        </div>
+        <div>
+          <form action="{{ url_for('cart_remove', id=item.id) }}" method="post">
+            <button class="btn btn-sm btn-outline-danger">Remove</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="d-flex justify-content-between">
+    <h5>Total: ₹{{ total }}</h5>
+    <button class="btn btn-success">Checkout (demo)</button>
+  </div>
+{% else %}
+  <div class="alert alert-warning">Your cart is empty.</div>
+{% endif %}
+{% endblock %}
+
+</body>
+</html>

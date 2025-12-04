@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    {% extends "base.html" %}
+{% block content %}
+
+<h2>Agriculture Videos</h2>
+
+<div class="video-container">
+
+    {% for link in youtube_links %}
+    <div class="video-box">
+        <iframe width="350" height="220"
+        src="https://www.youtube.com/embed/{{ link }}"
+        allowfullscreen></iframe>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+
+</body>
+</html>
